@@ -709,7 +709,7 @@
         </div>
     </footer>
 
-       <script>
+              <script>
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const name = document.getElementById('custName').value.trim();
@@ -721,21 +721,17 @@
             // Nomor WhatsApp tujuan (pakai format 62 tanpa tanda + atau 0 di depan)
             const waNumber = '62895327668186';
 
-            // Format pesan yang akan terkirim ke WhatsApp (titik dua sejajar dengan blok monospace)
-            const formattedBlock =
-                '```\n' +
-                `Nama    : ${name}\n` +
-                `No. WA  : ${phone}\n` +
-                `Tipe HP : ${model}\n` +
-                `Layanan : ${service}\n` +
-                `Keluhan : ${issue}\n` +
-                '```';
-
+            // Format pesan font biasa dengan tambahan "Terima kasih" di akhir
             const message =
-                'Halo RR Cell, saya mau booking servis HP Android:%0A' +
-                encodeURIComponent(formattedBlock);
+                `Halo RR Cell, saya mau booking servis HP Android:%0A` +
+                `Nama : ${encodeURIComponent(name)}%0A` +
+                `No. WA : ${encodeURIComponent(phone)}%0A` +
+                `Tipe HP : ${encodeURIComponent(model)}%0A` +
+                `Layanan : ${encodeURIComponent(service)}%0A` +
+                `Keluhan : ${encodeURIComponent(issue)}%0A%0A` +
+                `Terima kasih`;
 
-            const waUrl = `https://wa.me/${waNumber}?text=${message}`;
+            const waUrl = `[https://wa.me/$](https://wa.me/$){waNumber}?text=${message}`;
 
             // Tampilkan notifikasi hijau di web
             const confirmBox = document.getElementById('bookingConfirm');
