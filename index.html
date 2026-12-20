@@ -711,7 +711,7 @@
         </div>
     </footer>
 
-            <script>
+                <script>
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const name = document.getElementById('custName').value.trim();
@@ -720,17 +720,28 @@
             const service = document.getElementById('serviceType').value;
             const issue = document.getElementById('issueDesc').value.trim();
 
+            // Waktu order otomatis saat form dikirim
+            const now = new Date();
+            const orderTime = now.toLocaleString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
             // Nomor WhatsApp tujuan (pakai format 62 tanpa tanda + atau 0 di depan)
             const waNumber = '62895327668186';
 
             const rawMessage =
                 `Halo RR Cell, saya mau booking servis HP Android:\n` +
-                `Nama : ${name}\n` +
-                `No. WA : ${phone}\n` +
-                `Tipe HP : ${model}\n` +
-                `Layanan : ${service}\n` +
-                `Keluhan : ${issue}\n\n` +
-                `Terima kasih`;
+                `Waktu Order : ${orderTime}\n` +
+                `Nama        : ${name}\n` +
+                `No. WA      : ${phone}\n` +
+                `Tipe HP     : ${model}\n` +
+                `Layanan     : ${service}\n` +
+                `Keluhan     : ${issue}\n\n` +
+                `      Terima kasih`;
 
             const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(rawMessage)}`;
 
@@ -750,6 +761,7 @@
             confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     </script>
+
 
 </body>
 
