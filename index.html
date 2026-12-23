@@ -724,11 +724,17 @@
 
             const rawMessage =
                 `Halo RR Cell, saya mau booking servis HP Android:\n` +
+               
                 `Nama    : ${name}\n` +
+               
                 `No. WA  : ${phone}\n` +
+               
                 `Tipe HP : ${model}\n` +
+               
                 `Layanan : ${service}\n` +
+               
                 `Keluhan : ${issue}\n\n` +
+                
                 `Terima kasih`;
 
             const waUrl = `[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodeURIComponent(rawMessage)}`;
