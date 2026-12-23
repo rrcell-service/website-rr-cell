@@ -374,7 +374,6 @@
             color: var(--text-dark);
         }
 
-        /* Pilihan layanan lebih berwarna di HP */
         .form-group select {
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -476,7 +475,7 @@
         }
 
         .map-wrapper {
-        position: relative;
+            position: relative;
             width: 100%;
             height: 250px;
             border-radius: 16px;
@@ -601,9 +600,9 @@
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-microchip"></i></div>
-                    <h3>Software & Bootloop.</h3>
+                    <h3>Software & Bootloop</h3>
                     <p>Flashing ROM, lupa pola & bootloop.</p>
-                    <div class="price">Mulai Rp100.000</div>
+                    <div class="price">Mulai Rp 100.000</div>
                 </div>
                 <div class="service-card service-card-highlight">
                     <h3>Kerusakan Lainnya?</h3>
@@ -624,7 +623,7 @@
 
                 <div id="bookingConfirm" class="booking-confirm"></div>
 
-                <form id="bookingForm">
+                               <form id="bookingForm">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="custName">Nama Lengkap</label>
@@ -643,18 +642,18 @@
                         </div>
                         <div class="form-group">
                             <label for="serviceType">Pilih Layanan</label>
-                            <select id="serviceType">
+                            <select id="serviceType" required>
+                                <option value="" disabled selected>-- Pilih Layanan --</option>
                                 <option>Mati Total</option>
-                               
                                 <option>Ganti Baterai</option>
                                 <option>Servis Konektor Cas</option>
-                                <option>Ganti Sepeaker</option>
-                                 <option>Tidak Ada Snyal</option>
-                                 <option>Software & Bootloop.</option>
-                                 <option>Penanganan HP Kena Air</option>
-                                 <option>Ganti LCD / Touchscreen</option>
-                                 <option>Ganti Tombol Power / volume</option>
-                                        <option>Dan Lain-lainnya</option>
+                                <option>Ganti Speaker</option>
+                                <option>Tidak Ada Sinyal</option>
+                                <option>Software & Bootloop</option>
+                                <option>Penanganan HP Kena Air</option>
+                                <option>Ganti LCD / Touchscreen</option>
+                                <option>Ganti Tombol Power / Volume</option>
+                                <option>Dan Lain-lainnya</option>
                             </select>
                         </div>
                     </div>
@@ -667,6 +666,7 @@
                         <i class="fa-solid fa-paper-plane" style="color: #22d3ee;"></i> Kirim Permintaan Servis
                     </button>
                 </form>
+
             </div>
         </div>
     </section>
@@ -710,7 +710,8 @@
             </div>
         </div>
     </footer>
-        <script>
+
+    <script>
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const name = document.getElementById('custName').value.trim();
@@ -724,20 +725,14 @@
 
             const rawMessage =
                 `Halo RR Cell, saya mau booking servis HP Android:\n` +
-               
                 `Nama    : ${name}\n` +
-               
                 `No. WA  : ${phone}\n` +
-               
                 `Tipe HP : ${model}\n` +
-               
                 `Layanan : ${service}\n` +
-               
                 `Keluhan : ${issue}\n\n` +
-                
                 `Terima kasih`;
 
-            const waUrl = `[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodeURIComponent(rawMessage)}`;
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(rawMessage)}`;
 
             // Tampilkan notifikasi hijau di web
             const confirmBox = document.getElementById('bookingConfirm');
@@ -755,9 +750,6 @@
             confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     </script>
-
-
-
 </body>
 
 </html>
