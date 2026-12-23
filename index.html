@@ -711,7 +711,7 @@
         </div>
     </footer>
 
-    <script>
+       <script>
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const name = document.getElementById('custName').value.trim();
@@ -724,11 +724,11 @@
             const waNumber = '62895327668186';
 
             const rawMessage =
-                `Halo RR Cell, saya mau booking servis HP Android:\n` +
-                `Nama    : ${name}\n` +
-                `No. WA  : ${phone}\n` +
-                `Tipe HP : ${model}\n` +
-                `Layanan : ${service}\n` +
+                `Halo RR Cell, saya mau booking servis HP Android:\n\n` +
+                `Nama    : ${name}\n\n` +
+                `No. WA  : ${phone}\n\n` +
+                `Tipe HP : ${model}\n\n` +
+                `Layanan : ${service}\n\n` +
                 `Keluhan : ${issue}\n\n` +
                 `Terima kasih`;
 
@@ -750,6 +750,7 @@
             confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     </script>
+
 </body>
 
 </html>
