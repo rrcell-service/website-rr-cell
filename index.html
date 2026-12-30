@@ -435,6 +435,7 @@
             background-color: var(--navy-dark);
             color: #cbd5e1;
             padding: 64px 0 24px;
+            text-align: left;
         }
 
         .footer-grid {
@@ -445,10 +446,19 @@
             border-bottom: 1px solid #1e293b;
         }
 
+        .footer-grid > div {
+            min-width: 0;
+        }
+
+        .footer-info {
+            text-align: left;
+        }
+
         .footer-info p {
             color: #94a3b8;
             font-size: 0.9rem;
             margin: 14px 0 20px;
+            text-align: left;
         }
 
         .contact-list {
@@ -457,11 +467,21 @@
             gap: 10px;
             font-size: 0.9rem;
             margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .contact-list > div {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
         }
 
         .contact-list i {
             color: var(--cyan-light);
             width: 20px;
+            flex-shrink: 0;
+            margin-top: 3px;
         }
 
         .wa-link {
@@ -515,6 +535,15 @@
 
             .nav-links a:not(.btn-nav) {
                 display: none;
+            }
+
+            .booking-box {
+                padding: 24px 18px;
+            }
+
+            .footer {
+                padding: 48px 0 20px;
+                text-align: left;
             }
         }
     </style>
@@ -623,7 +652,7 @@
 
                 <div id="bookingConfirm" class="booking-confirm"></div>
 
-                               <form id="bookingForm">
+                <form id="bookingForm">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="custName">Nama Lengkap</label>
@@ -648,11 +677,16 @@
                                 <option>Ganti Baterai</option>
                                 <option>Servis Konektor Cas</option>
                                 <option>Ganti Speaker</option>
+                                <option>Mic Tidak Terdengar</option>
                                 <option>Tidak Ada Sinyal</option>
+                                <option>Bluetooth / Wi-Fi</option>
+                                <option>Kamera Bermasalah</option>
                                 <option>Software & Bootloop</option>
                                 <option>Penanganan HP Kena Air</option>
                                 <option>Ganti LCD / Touchscreen</option>
                                 <option>Ganti Tombol Power / Volume</option>
+                                <option>Ganti Backdoor / Frame</option>
+                                <option>Overheat / Cepat Panas</option>
                                 <option>Dan Lain-lainnya</option>
                             </select>
                         </div>
@@ -666,7 +700,6 @@
                         <i class="fa-solid fa-paper-plane" style="color: #22d3ee;"></i> Kirim Permintaan Servis
                     </button>
                 </form>
-
             </div>
         </div>
     </section>
@@ -688,8 +721,14 @@
                                 0895327668186
                             </a>
                         </div>
-                        <div><i class="fa-solid fa-clock"></i> Senin – Minggu: 06.00 – 22.00 WIB</div>
-                        <div><i class="fa-solid fa-location-dot"></i> Toko Matrial Kondang Murah, Lantai 2, Jl. At-Taqwa, Linggapura, Tonjong, Brebes.</div>
+                        <div>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Senin – Minggu: 06.00 – 22.00 WIB</span>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Toko Matrial Kondang Murah, Lantai 2, Jl. At-Taqwa, Linggapura, Tonjong, Brebes.</span>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -698,7 +737,10 @@
                         Toko Kami
                     </h3>
                     <div class="map-wrapper">
-                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126671.84751996234!2d108.92393466054733!3d-7.184191084945407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f91003c7f68cf%3A0xa3f5e223ce3d64e8!2sRR%20CELL!5e0!3m2!1sid!2sid!4v1798086225496!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126671.84751996234!2d108.92393466054733!3d-7.184191084945407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f91003c7f68cf%3A0xa3f5e223ce3d64e8!2sRR%20CELL!5e0!3m2!1sid!2sid!4v1798086225496!5m2!1sid!2sid"
+                            loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
                     </div>
                 </div>
             </div>
@@ -708,7 +750,16 @@
         </div>
     </footer>
 
-       <script>
+    <script>
+        function formatMultilineField(label, value) {
+            const lines = value.split(/\r?\n/);
+            const prefix = `${label} : `;
+            const pad = ' '.repeat(prefix.length);
+            return lines
+                .map((line, idx) => (idx === 0 ? `${prefix}${line}` : `${pad}${line}`))
+                .join('\n');
+        }
+
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const name = document.getElementById('custName').value.trim();
@@ -726,7 +777,7 @@
                 `No. WA  : ${phone}\n` +
                 `Tipe HP : ${model}\n` +
                 `Layanan : ${service}\n` +
-                `Keluhan : ${issue}\n\n` +
+                `${formatMultilineField('Keluhan', issue)}\n\n` +
                 `Terima kasih`;
 
             const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(rawMessage)}`;
@@ -747,7 +798,6 @@
             confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
     </script>
-
 </body>
 
 </html>
