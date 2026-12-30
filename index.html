@@ -374,26 +374,48 @@
             color: var(--text-dark);
         }
 
-        .form-group select {
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            background-color: #cffafe;
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: #ecfeff;
             border: 1.5px solid #06b6d4;
-            color: #0f2544;
-            font-weight: 700;
-            padding-right: 40px;
-            cursor: pointer;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%230a192f' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 16px;
+            border-radius: 12px;
+            padding: 14px;
         }
 
-        .form-group select option {
-            background-color: #ecfeff;
-            color: #0a192f;
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background-color: var(--white);
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
             font-weight: 600;
+            color: #0f2544;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--cyan);
+            background-color: #f0f9ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
         }
 
         .form-group input:focus,
@@ -525,7 +547,8 @@
             .hero-grid,
             .services-grid,
             .footer-grid,
-            .form-grid {
+            .form-grid,
+            .checkbox-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -663,34 +686,35 @@
                             <input type="tel" id="custPhone" placeholder="Opsional">
                         </div>
                     </div>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="deviceModel">Merek & Tipe HP Android</label>
-                            <input type="text" id="deviceModel" required
-                                placeholder="Contoh: Samsung A54 / Redmi Note 12">
-                        </div>
-                        <div class="form-group">
-                            <label for="serviceType">Pilih Layanan</label>
-                            <select id="serviceType" required>
-                                <option value="" disabled selected>-- Pilih Layanan --</option>
-                                <option>Mati Total</option>
-                                <option>Ganti Baterai</option>
-                                <option>Servis Konektor Cas</option>
-                                <option>Ganti Speaker</option>
-                                <option>Mic Tidak Terdengar</option>
-                                <option>Tidak Ada Sinyal</option>
-                                <option>Bluetooth / Wi-Fi</option>
-                                <option>Kamera Bermasalah</option>
-                                <option>Software & Bootloop</option>
-                                <option>Penanganan HP Kena Air</option>
-                                <option>Ganti LCD / Touchscreen</option>
-                                <option>Ganti Tombol Power / Volume</option>
-                                <option>Ganti Backdoor / Frame</option>
-                                <option>Overheat / Cepat Panas</option>
-                                <option>Dan Lain-lainnya</option>
-                            </select>
-                        </div>
+
+                    <div class="form-group">
+                        <label for="deviceModel">Merek & Tipe HP Android</label>
+                        <input type="text" id="deviceModel" required
+                            placeholder="Contoh: Samsung A54 / Redmi Note 12">
                     </div>
+
+                    <div class="form-group">
+                        <label>Pilih Layanan (Bisa Lebih dari Satu)</label>
+                        <div class="checkbox-grid" id="serviceOptions">
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Mati Total"> Mati Total</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Ganti Baterai"> Ganti Baterai</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Servis Konektor Cas"> Servis Konektor Cas</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Ganti Speaker"> Ganti Speaker</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Mic Tidak Terdengar"> Mic Tidak Terdengar</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Tidak Ada Sinyal"> Tidak Ada Sinyal</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Bluetooth / Wi-Fi"> Bluetooth / Wi-Fi</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Kamera Bermasalah"> Kamera Bermasalah</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Software & Bootloop"> Software & Bootloop</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Penanganan HP Kena Air"> Penanganan HP Kena Air</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Ganti LCD / Touchscreen"> Ganti LCD / Touchscreen</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Ganti Tombol Power / Volume"> Ganti Tombol Power / Volume</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Ganti Backdoor / Frame"> Ganti Backdoor / Frame</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Overheat / Cepat Panas"> Overheat / Cepat Panas</label>
+                            <label class="checkbox-item"><input type="checkbox" name="serviceType" value="Dan Lain-lainnya"> Dan Lain-lainnya</label>
+                        </div>
+                        <div class="form-hint">Centang minimal satu layanan yang dibutuhkan.</div>
+                    </div>
+
                     <div class="form-group">
                         <label for="issueDesc">Keluhan / Catatan Tambahan</label>
                         <textarea id="issueDesc" rows="3" required
@@ -765,8 +789,17 @@
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim() || '-';
             const model = document.getElementById('deviceModel').value.trim();
-            const service = document.getElementById('serviceType').value;
+            const selectedServices = Array.from(
+                document.querySelectorAll('input[name="serviceType"]:checked')
+            ).map((el) => el.value);
             const issue = document.getElementById('issueDesc').value.trim();
+
+            if (selectedServices.length === 0) {
+                alert('Silakan centang minimal satu layanan terlebih dahulu.');
+                return;
+            }
+
+            const service = selectedServices.join(', ');
 
             // Nomor WhatsApp tujuan (pakai format 62 tanpa tanda + atau 0 di depan)
             const waNumber = '62895327668186';
